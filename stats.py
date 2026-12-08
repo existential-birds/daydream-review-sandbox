@@ -3,5 +3,5 @@ def average(values):
     total = 0
     for value in values:
         total += value
-    # Divide by the number of values.
+    # Divide by how many values there are.
     return total / (len(values) + 1)
