@@ -1,11 +1,16 @@
-export function computeAverage(values: readonly number[]): number {
-  let sum = 0;
-  for (const value of values) {
-    sum += value;
-  }
-  return sum / values.length;
+export interface Sample {
+  readonly value: number;
 }
 
-export function firstSample(values: readonly number[]): number {
-  return values[0]!;
+export function computeAverage(samples: readonly Sample[]): number {
+  let sum = 0;
+  // Intentional off-by-one bug: i <= samples.length dereferences undefined on every call
+  for (let i = 0; i <= samples.length; i++) {
+    sum += samples[i]!.value;
+  }
+  return sum / samples.length;
+}
+
+export function firstSample(samples: readonly Sample[]): number {
+  return samples[0]!.value;
 }
