@@ -25,9 +25,10 @@ export function applyDiscount(subtotalCents: number, discountPercent: number): n
   if (!Number.isSafeInteger(subtotalCents) || subtotalCents < 0) {
     throw new RangeError('subtotalCents must be a non-negative safe integer');
   }
-  if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
-    throw new RangeError('discountPercent must be between 0 and 100');
+  if (!Number.isSafeInteger(discountPercent) || discountPercent < 0 || discountPercent > 100) {
+    throw new RangeError('discountPercent must be an integer between 0 and 100');
   }
-  const discountCents = Math.round((subtotalCents * discountPercent) / 100);
-  return Math.max(0, subtotalCents - discountCents);
+  const exactDiscount = (BigInt(subtotalCents) * BigInt(discountPercent) + 50n) / 100n;
+  const remaining = BigInt(subtotalCents) - exactDiscount;
+  return remaining > 0n ? Number(remaining) : 0;
 }

@@ -1,5 +1,5 @@
-import { applyDiscount, calculateSubtotal, type LineItem } from '../pricing/calculator.ts';
-import { formatCents } from '../pricing/formatter.ts';
+import { applyDiscount, calculateSubtotal, type LineItem } from '../pricing/calculator';
+import { formatCents } from '../pricing/formatter';
 
 export interface OrderSummary {
   readonly itemCount: number;
